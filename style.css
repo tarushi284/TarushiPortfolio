@@ -1,55 +1,166 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #f97316;
+    --primary-hover: #ea580c;
+    --primary-bg: rgba(249, 115, 22, 0.1);
+    --primary-border: #f97316;
+}
+
+html.dark {
+    --primary: #ff7a00; /* Vibrant template orange */
+    --primary-hover: #e66a00;
+    --primary-bg: rgba(255, 122, 0, 0.1);
+    --primary-border: #ff7a00;
+}
 
 html {
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.2px;
+    cursor: none;
+}
+
+/* Custom Cursor styling */
+a, button, input, textarea, select, .bx, .cursor-pointer {
+    cursor: none !important;
+}
+
+#pointer-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+#pointer-ring {
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+#pointer-ring.hover {
+    width: 48px;
+    height: 48px;
+    background-color: var(--primary);
+    opacity: 0.2;
+    border-color: transparent;
 }
 
 /* Scroll reveal animations */
 .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease-out;
+    transform: translateY(40px) scale(0.96);
+    will-change: opacity, transform;
+    transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.active {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
 }
 
-/* Subtle hover animations */
+/* Elegant card hover animations */
 .hover-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
 .hover-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.05);
+    border-color: var(--primary);
+}
+
+html.dark .hover-card:hover {
+    box-shadow: 0 0 25px rgba(249, 115, 22, 0.25);
+    border-color: var(--primary-border);
+}
+
+/* Radiant accent blocks (icons in dark mode) */
+html.dark .icon-box {
+    background: linear-gradient(135deg, rgba(62,62,64,1) 0%, rgba(30,30,31,1) 100%);
+    box-shadow: inset 0px 1px 1px rgba(255,255,255,0.05);
+}
+.icon-box i {
+    color: var(--primary);
 }
 
 /* Gradient text */
 .text-gradient {
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    background: linear-gradient(135deg, var(--primary) 0%, #fcd34d 100%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 /* Custom shadow for hero card */
 .hero-shadow {
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
-    /* softer shadow */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+}
+
+html.dark .hero-shadow {
+    box-shadow: none;
 }
 
 /* Skill pills hover effect */
 .skill-pill {
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
+    cursor: default;
 }
 
 .skill-pill:hover {
-    background-color: #eff6ff;
-    color: #2563eb;
-    transform: scale(1.05);
+    background-color: var(--primary-bg);
+    color: var(--primary);
+    border-color: var(--primary);
 }
+
+/* Avatar Border glowing effect */
+.avatar-border {
+    position: relative;
+}
+.avatar-border::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, transparent 100%);
+    z-index: 0;
+}
+
+/* Developer-style Background Pattern */
+.bg-grid-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: 
+        linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -10;
+    pointer-events: none;
+}
+
+html.dark .bg-grid-pattern {
+    background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+}

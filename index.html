@@ -21,19 +21,31 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6', // blue-500
-                            600: '#2563eb', // blue-600
-                            700: '#1d4ed8', // blue-700
+                            50: 'var(--primary-bg)',
+                            100: 'var(--primary-bg)',
+                            200: 'var(--primary-bg)',
+                            300: 'var(--primary-border)',
+                            400: 'var(--primary-border)',
+                            500: 'var(--primary)',
+                            600: 'var(--primary)', // vCard dynamic accent
+                            700: 'var(--primary-hover)',
                         },
                         graybg: '#f8fafc',
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#a3a3a3', // Template muted text
+                            400: '#737373',
+                            500: '#525252',
+                            600: '#404040',
+                            700: '#262626', // Template borders
+                            800: '#171717', // Template Cards
+                            900: '#0d0d0d', // Template Body
+                        }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Poppins', 'sans-serif'],
                     }
                 }
             }
@@ -48,23 +60,24 @@
 </head>
 
 <body
-    class="bg-gray-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased font-sans transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100">
+    class="bg-gradient-to-br from-gray-50 via-yellow-50/50 to-gray-100 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased font-sans transition-colors duration-300">
+    <div class="bg-grid-pattern"></div>
 
     <!-- Navigation -->
     <nav
-        class="fixed top-0 w-full bg-white dark:bg-slate-800/80 dark:bg-slate-900/80 backdrop-blur-md z-50 border-b border-gray-100 dark:border-slate-700 transition-all duration-300">
+        class="fixed top-0 w-full bg-slate-50 dark:bg-slate-800/80 dark:bg-slate-900/80 backdrop-blur-md z-50 border-b border-gray-100 dark:border-slate-700 transition-all duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Logo -->
                 <div
-                    class="flex-shrink-0 cursor-pointer text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100">
-                    <a href="#home">Tarushi<span class="text-primary-600">.</span></a>
+                    class="flex-shrink-0 cursor-pointer text-2xl font-black tracking-wider text-primary-600 uppercase">
+                    <a href="#home">Tarushi</a>
                 </div>
                 <!-- Desktop Menu -->
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-6">
                         <a href="#home"
-                            class="text-slate-600 dark:text-slate-300 hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                            class="text-primary-600 px-3 py-2 rounded-md text-sm font-semibold transition-colors">Home</a>
                         <a href="#skills"
                             class="text-slate-600 dark:text-slate-300 hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Skills</a>
                         <a href="#projects"
@@ -73,11 +86,13 @@
                             class="text-slate-600 dark:text-slate-300 hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Achievements</a>
                         <a href="#certificates"
                             class="text-slate-600 dark:text-slate-300 hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Certificates</a>
+                        <a href="#education"
+                            class="text-slate-600 dark:text-slate-300 hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Education</a>
                         <a href="#contact"
                             class="text-slate-600 dark:text-slate-300 hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
                         <a href="https://drive.google.com/file/d/1oLcQ-IewNEd6eyZMG5Nh1SmdWVWXTdS9/view?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
-                            class="text-primary-600 hover:text-white hover:bg-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors border border-primary-600">Resume</a>
+                            class="bg-primary-600 text-white dark:text-slate-900 hover:bg-primary-700 font-semibold px-4 py-2 rounded-md text-sm transition-all border border-transparent hover:border-primary-700">Resume</a>
                     </div>
                 </div>
                 <div class="flex items-center">
@@ -99,7 +114,7 @@
             </div>
         </div>
         <!-- Mobile Menu -->
-        <div class="md:hidden hidden bg-white dark:bg-slate-800 border-b border-gray-100 dark:border-slate-700"
+        <div class="md:hidden hidden bg-slate-50 dark:bg-slate-800 border-b border-gray-100 dark:border-slate-700"
             id="mobile-menu">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                 <a href="#home"
@@ -112,11 +127,13 @@
                     class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:bg-gray-50 dark:hover:bg-slate-700 dark:bg-slate-900">Achievements</a>
                 <a href="#certificates"
                     class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:bg-gray-50 dark:hover:bg-slate-700 dark:bg-slate-900">Certificates</a>
+                <a href="#education"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:bg-gray-50 dark:hover:bg-slate-700 dark:bg-slate-900">Education</a>
                 <a href="#contact"
                     class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:bg-gray-50 dark:hover:bg-slate-700 dark:bg-slate-900">Contact</a>
                 <a href="https://drive.google.com/file/d/1oLcQ-IewNEd6eyZMG5Nh1SmdWVWXTdS9/view?usp=drive_link"
                     target="_blank" rel="noopener noreferrer"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-primary-600 hover:text-white hover:bg-primary-600">Resume</a>
+                    class="block px-3 py-2 rounded-md text-base font-semibold text-white bg-primary-600 hover:bg-primary-700">Resume</a>
             </div>
         </div>
     </nav>
@@ -125,36 +142,74 @@
     <main class="w-full">
 
         <!-- Hero Section -->
-        <section id="home" class="min-h-screen flex items-center justify-center pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-            <div
-                class="max-w-2xl w-full bg-white dark:bg-slate-800 rounded-3xl p-8 sm:p-12 text-center hero-shadow border border-gray-50 reveal active">
-                <!-- Avatar -->
-                <div class="relative w-32 h-32 mx-auto mb-6">
-                    <div class="absolute inset-0 bg-primary-100 rounded-full animate-pulse"></div>
-                    <img src="public/profile.jpg" alt="Tarushi Gupta Profile Image"
-                        class="rounded-full object-cover shadow-lg border-4 border-white relative z-10 w-full h-full">
+        <section id="home" class="min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+            <!-- Subtle colorful background effects -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-primary-600/20 dark:bg-primary-600/10 rounded-full filter blur-[100px] pointer-events-none z-0"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-yellow-500/20 dark:bg-yellow-600/10 rounded-full filter blur-[100px] pointer-events-none z-0"></div>
+            
+            <!-- Subtle diagonal background effect -->
+            <div class="hidden dark:block absolute -top-[50%] -left-[10%] w-[120%] h-[200%] bg-[linear-gradient(45deg,transparent_45%,rgba(26,26,26,0.3)_48%,rgba(255,122,0,0.03)_50%,rgba(26,26,26,0.3)_52%,transparent_55%)] pointer-events-none z-0"></div>
+
+            <div class="max-w-6xl mx-auto w-full flex flex-col-reverse md:flex-row items-center justify-between gap-12 sm:gap-16 reveal active relative z-10">
+                <!-- Left Content -->
+                <div class="flex-1 text-left space-y-8 w-full mt-8 md:mt-0">
+                    <div class="space-y-4">
+                        <p class="text-xl sm:text-2xl font-medium text-slate-500 dark:text-slate-400">Hi I am</p>
+                        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-slate-800 dark:text-slate-200 tracking-tight leading-none">Tarushi Gupta</h1>
+                        <h2 class="text-3xl sm:text-4xl font-semibold text-primary-600 pt-2">Full Stack Developer</h2>
+                        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-base max-w-lg mt-4 leading-relaxed">
+                            I am a Passionate Computer Science student specializing in building scalable full-stack applications and solving complex problems through clean, efficient code.
+                        </p>
+                    </div>
+
+                    <!-- Social Icons -->
+                    <div class="flex items-center space-x-4 pt-2">
+                        <a href="https://www.linkedin.com/in/tarushi-gupta-3a1084214/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:border-primary-600 transition-all group">
+                            <i class='bx bxl-linkedin text-2xl group-hover:scale-110 transition-transform'></i>
+                        </a>
+                        <a href="https://github.com/tarushi284" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:border-primary-600 transition-all group">
+                            <i class='bx bxl-github text-2xl group-hover:scale-110 transition-transform'></i>
+                        </a>
+                        <a href="mailto:tarushigupta2084@gmail.com" class="w-12 h-12 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:border-primary-600 transition-all group">
+                            <i class='bx bx-envelope text-2xl group-hover:scale-110 transition-transform'></i>
+                        </a>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <a href="#skills" class="px-8 py-3 bg-primary-600 text-white dark:text-slate-900 font-semibold rounded-md hover:bg-primary-700 transition-colors shadow-lg shadow-primary-600/20">My Skills</a>
+                        <a href="https://drive.google.com/file/d/1oLcQ-IewNEd6eyZMG5Nh1SmdWVWXTdS9/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="px-8 py-3 border-2 border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 font-semibold rounded-md hover:border-slate-800 dark:hover:border-white transition-colors">Download CV</a>
+                    </div>
+
+                    <!-- Stats Box -->
+                    <div class="mt-8 p-6 bg-slate-50 dark:bg-slate-800 rounded-2xl max-w-lg border border-slate-200 dark:border-slate-700/50 shadow-sm relative overflow-hidden">
+                        <div class="flex flex-row items-center justify-between divide-x divide-slate-200 dark:divide-slate-700 relative z-10">
+                            <div class="px-2 sm:px-6 first:pl-0 flex flex-col items-center sm:items-start text-center sm:text-left w-1/3">
+                                <span class="text-2xl sm:text-3xl font-bold text-primary-600">300+</span>
+                                <span class="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-2">DSA Problems</span>
+                            </div>
+                            <div class="px-2 sm:px-6 flex flex-col items-center sm:items-start text-center sm:text-left w-1/3">
+                                <span class="text-2xl sm:text-3xl font-bold text-primary-600">7+</span>
+                                <span class="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-2">Projects Done</span>
+                            </div>
+                            <div class="px-2 sm:px-6 pr-0 flex flex-col items-center sm:items-start text-center sm:text-left w-1/3">
+                                <span class="text-2xl sm:text-3xl font-bold text-primary-600">4</span>
+                                <span class="text-[0.65rem] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-2">Recognitions</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-2">Tarushi Gupta</h1>
-                <p class="text-lg sm:text-xl font-medium text-primary-600 mb-6">Full Stack Developer</p>
+                <!-- Right Avatar -->
+                <div class="flex-1 w-full flex justify-center md:justify-end relative">
+                    <!-- Glowing Aura -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] md:w-[420px] md:h-[420px] rounded-full bg-gradient-to-tr from-primary-600/30 to-yellow-500/10 blur-2xl z-0 pointer-events-none"></div>
 
-                <p
-                    class="text-slate-600 dark:text-slate-300 text-base sm:text-lg mb-8 leading-relaxed max-w-lg mx-auto">
-                    I am a passionate Computer Science student specializing in building scalable full-stack applications
-                    and
-                    solving complex problems through clean, efficient code. Experienced with MERN stack, Django, and
-                    modern frontend frameworks.
-                </p>
-
-                <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
-                    <a href="#projects"
-                        class="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-primary-600 hover:bg-primary-700 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                        View my work <i class='bx bx-right-arrow-alt ml-2 text-xl'></i>
-                    </a>
-                    <a href="#contact"
-                        class="inline-flex justify-center items-center px-6 py-3 border border-slate-200 dark:border-slate-700 text-base font-medium rounded-xl text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:bg-slate-800/50 hover:text-primary-600 shadow-sm transition-all duration-300 hover:-translate-y-1">
-                        Contact Me
-                    </a>
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[400px] md:h-[400px] rounded-full flex items-center justify-center p-[4px] bg-gradient-to-tr from-primary-400 via-primary-500 to-yellow-500 shadow-[0_0_50px_rgba(249,115,22,0.25)] z-10 transition-transform duration-500 hover:scale-[1.03] group">
+                        <div class="w-full h-full rounded-full overflow-hidden border-[6px] border-gray-50 dark:border-slate-900 bg-gray-50 dark:bg-slate-900 transition-transform duration-500">
+                            <img src="public/profile.jpg" alt="Tarushi" class="object-cover w-full h-full scale-110">
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -166,15 +221,17 @@
             <section id="skills" class="py-12 reveal pt-24 -mt-24">
                 <div class="text-center mb-12">
                     <h2 class="text-sm font-bold tracking-widest text-primary-600 uppercase mb-2">Expertise</h2>
-                    <h3 class="text-3xl font-bold text-slate-900 dark:text-white">Technical Skills</h3>
+                    <h3 class="text-3xl font-bold text-slate-900 dark:text-white relative inline-block pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-16 after:h-1.5 after:bg-primary-600 after:rounded-full"><span class="font-mono text-primary-500/60 mr-2 text-2xl font-medium tracking-tight">01.</span>Technical Skills</h3>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <!-- Languages -->
                     <div
-                        class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 hover-card">
+                        class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 hover-card flex flex-col h-full group">
                         <div class="flex items-center space-x-3 mb-6">
-                            <i class='bx bx-code-alt text-2xl text-primary-600'></i>
+                            <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 dark:border-slate-700 dark:bg-slate-800 icon-box flex items-center justify-center shadow-sm">
+                                <i class='bx bx-code-alt text-2xl text-primary-600'></i>
+                            </div>
                             <h4 class="text-xl font-semibold text-slate-800 dark:text-slate-100">Languages</h4>
                         </div>
                         <div class="flex flex-wrap gap-2">
@@ -195,9 +252,11 @@
 
                     <!-- Frameworks -->
                     <div
-                        class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 hover-card">
+                        class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 hover-card flex flex-col h-full group">
                         <div class="flex items-center space-x-3 mb-6">
-                            <i class='bx bx-layer text-2xl text-primary-600'></i>
+                            <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 dark:border-slate-700 dark:bg-slate-800 icon-box flex items-center justify-center shadow-sm">
+                                <i class='bx bx-layer text-2xl text-primary-600'></i>
+                            </div>
                             <h4 class="text-xl font-semibold text-slate-800 dark:text-slate-100">Frameworks / Tech</h4>
                         </div>
                         <div class="flex flex-wrap gap-2">
@@ -221,9 +280,11 @@
 
                     <!-- Tools -->
                     <div
-                        class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 hover-card">
+                        class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 hover-card flex flex-col h-full group">
                         <div class="flex items-center space-x-3 mb-6">
-                            <i class='bx bx-wrench text-2xl text-primary-600'></i>
+                            <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 dark:border-slate-700 dark:bg-slate-800 icon-box flex items-center justify-center shadow-sm">
+                                <i class='bx bx-wrench text-2xl text-primary-600'></i>
+                            </div>
                             <h4 class="text-xl font-semibold text-slate-800 dark:text-slate-100">Tools / DB</h4>
                         </div>
                         <div class="flex flex-wrap gap-2">
@@ -249,31 +310,30 @@
                 <div class="flex flex-col md:flex-row items-baseline justify-between mb-12">
                     <div>
                         <h2 class="text-sm font-bold tracking-widest text-primary-600 uppercase mb-2">Portfolio</h2>
-                        <h3 class="text-3xl font-bold text-slate-900 dark:text-white">Featured Projects</h3>
+                        <h3 class="text-3xl font-bold text-slate-900 dark:text-white relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-12 after:h-1.5 after:bg-primary-600 after:rounded-full"><span class="font-mono text-primary-500/60 mr-2 text-2xl font-medium tracking-tight">02.</span>Featured Projects</h3>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <!-- Project 1 -->
                     <div
-                        class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-slate-700 hover-card flex flex-col h-full group">
-                        <div
-                            class="h-48 bg-slate-100 dark:bg-slate-700 relative overflow-hidden flex items-center justify-center group-hover:bg-primary-50 transition-colors">
-                            <i
-                                class='bx bx-buildings text-6xl text-slate-300 group-hover:text-primary-300 transition-colors'></i>
+                        class="bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-slate-700 hover-card flex flex-col h-full group">
+                        <div class="h-48 bg-slate-100 dark:bg-slate-700 relative overflow-hidden flex items-center justify-center transition-colors border-b border-gray-100 dark:border-slate-700">
+                            <img src="public/vicecity.png" alt="ViceCity Smart City Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
                             <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">ViceCity</h4>
-                            <p class="text-sm text-primary-600 font-medium mb-4">Smart City Management System</p>
+                            <p class="text-sm text-primary-600 font-medium mb-4">Virtually Perfect, Visibly Smart</p>
                             <p class="text-slate-600 dark:text-slate-300 text-sm mb-6 flex-grow">
-                                Full stack city service platform featuring role-based authentication, interactive maps
-                                for city data visualization, and an integrated AI chatbot for citizen queries.
+                                Your smart guide to local attractions, real-time events, and city insights. Full stack city service platform featuring role-based authentication, interactive maps, and an integrated AI chatbot.
                             </p>
                             <div class="flex flex-wrap gap-2 mt-auto">
                                 <span
                                     class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded block border border-slate-200 dark:border-slate-700">React.js</span>
                                 <span
                                     class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded block border border-slate-200 dark:border-slate-700">Node.js</span>
+                                <span
+                                    class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded block border border-slate-200 dark:border-slate-700">Express.js</span>
                                 <span
                                     class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded block border border-slate-200 dark:border-slate-700">MongoDB</span>
                                 <span
@@ -285,18 +345,15 @@
 
                     <!-- Project 2 -->
                     <div
-                        class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-slate-700 hover-card flex flex-col h-full group">
-                        <div
-                            class="h-48 bg-slate-100 dark:bg-slate-700 relative overflow-hidden flex items-center justify-center group-hover:bg-primary-50 transition-colors">
-                            <i
-                                class='bx bx-bowl-rice text-6xl text-slate-300 group-hover:text-primary-300 transition-colors'></i>
+                        class="bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-slate-700 hover-card flex flex-col h-full group">
+                        <div class="h-48 bg-slate-100 dark:bg-slate-700 relative overflow-hidden flex items-center justify-center transition-colors border-b border-gray-100 dark:border-slate-700">
+                            <img src="public/feedbridge_new.png" alt="FeedBridge Donation Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
                             <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">FeedBridge</h4>
-                            <p class="text-sm text-primary-600 font-medium mb-4">Surplus Food Donation Platform</p>
+                            <p class="text-sm text-primary-600 font-medium mb-4">Surplus Food Donation & Logistics Platform</p>
                             <p class="text-slate-600 dark:text-slate-300 text-sm mb-6 flex-grow">
-                                Connected platform for NGOs, donors, and volunteers. Features role-based dashboards,
-                                real-time delivery tracking, disaster-zone alerts, and an integrated chatbot.
+                                Your platform for surplus food donation and real-time alerts. Connected platform for NGOs, donors, and volunteers featuring role-based dashboards and an integrated chatbot.
                             </p>
                             <div class="flex flex-wrap gap-2 mt-auto">
                                 <span
@@ -314,11 +371,9 @@
 
                     <!-- Project 3 -->
                     <div
-                        class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-slate-700 hover-card flex flex-col h-full group">
-                        <div
-                            class="h-48 bg-slate-100 dark:bg-slate-700 relative overflow-hidden flex items-center justify-center group-hover:bg-primary-50 transition-colors">
-                            <i
-                                class='bx bx-lock-alt text-6xl text-slate-300 group-hover:text-primary-300 transition-colors'></i>
+                        class="bg-slate-50 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-slate-700 hover-card flex flex-col h-full group">
+                        <div class="h-48 bg-slate-100 dark:bg-slate-700 relative overflow-hidden flex items-center justify-center transition-colors border-b border-gray-100 dark:border-slate-700">
+                            <img src="public/encodex_new.png" alt="EncodeX Encryption Tool" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-6 flex flex-col flex-grow">
                             <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">EncodeX</h4>
@@ -347,14 +402,14 @@
 
                 <!-- Achievements Section -->
                 <section id="achievements" class="reveal pt-24 -mt-24">
-                    <div class="mb-8">
+                    <div class="mb-10">
                         <h2 class="text-sm font-bold tracking-widest text-primary-600 uppercase mb-2">Recognition</h2>
-                        <h3 class="text-3xl font-bold text-slate-900 dark:text-white">Achievements</h3>
+                        <h3 class="text-3xl font-bold text-slate-900 dark:text-white relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-12 after:h-1.5 after:bg-primary-600 after:rounded-full"><span class="font-mono text-primary-500/60 mr-2 text-2xl font-medium tracking-tight">03.</span>Achievements</h3>
                     </div>
 
                     <div class="space-y-4">
                         <div
-                            class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 flex items-start space-x-4 hover-card">
+                            class="bg-slate-50 dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 flex items-start space-x-4 hover-card">
                             <div class="flex-shrink-0 mt-1">
                                 <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
                                     <i class='bx bxl-google text-xl text-blue-600'></i>
@@ -368,7 +423,7 @@
                         </div>
 
                         <div
-                            class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 flex items-start space-x-4 hover-card">
+                            class="bg-slate-50 dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 flex items-start space-x-4 hover-card">
                             <div class="flex-shrink-0 mt-1">
                                 <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
                                     <i class='bx bx-cloud text-xl text-indigo-600'></i>
@@ -381,7 +436,7 @@
                         </div>
 
                         <div
-                            class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 flex items-start space-x-4 hover-card">
+                            class="bg-slate-50 dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-slate-700 flex items-start space-x-4 hover-card">
                             <div class="flex-shrink-0 mt-1">
                                 <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
                                     <i class='bx bx-git-pull-request text-xl text-purple-600'></i>
@@ -399,28 +454,27 @@
 
                 <!-- Certificates Section -->
                 <section id="certificates" class="reveal pt-24 -mt-24">
-                    <div class="mb-8">
+                    <div class="mb-10">
                         <h2 class="text-sm font-bold tracking-widest text-primary-600 uppercase mb-2">Qualifications
                         </h2>
-                        <h3 class="text-3xl font-bold text-slate-900 dark:text-white">Certificates</h3>
+                        <h3 class="text-3xl font-bold text-slate-900 dark:text-white relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-12 after:h-1.5 after:bg-primary-600 after:rounded-full"><span class="font-mono text-primary-500/60 mr-2 text-2xl font-medium tracking-tight">04.</span>Certificates</h3>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div
-                            class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover-card h-full flex flex-col justify-between group">
+                            class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover-card h-full flex flex-col justify-between group">
                             <div>
                                 <i
-                                    class='bx bx-shield-quarter text-3xl text-primary-500 mb-4 group-hover:scale-110 transition-transform'></i>
-                                <h4 class="font-semibold text-slate-900 dark:text-white mb-1 leading-snug">Cyber Job
-                                    Simulation</h4>
+                                    class='bx bx-bot text-3xl text-primary-500 mb-4 group-hover:scale-110 transition-transform'></i>
+                                <h4 class="font-semibold text-slate-900 dark:text-white mb-1 leading-snug">ChatGPT Made Easy: AI Essentials for Beginners</h4>
                             </div>
                             <p
                                 class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-3 uppercase tracking-wider">
-                                Deloitte</p>
+                                Udemy</p>
                         </div>
 
                         <div
-                            class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover-card h-full flex flex-col justify-between group">
+                            class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover-card h-full flex flex-col justify-between group">
                             <div>
                                 <i
                                     class='bx bx-network-chart text-3xl text-primary-500 mb-4 group-hover:scale-110 transition-transform'></i>
@@ -434,7 +488,7 @@
                         </div>
 
                         <div
-                            class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover-card h-full flex flex-col justify-between group">
+                            class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover-card h-full flex flex-col justify-between group">
                             <div>
                                 <i
                                     class='bx bx-data text-3xl text-primary-500 mb-4 group-hover:scale-110 transition-transform'></i>
@@ -449,7 +503,7 @@
                         </div>
 
                         <div
-                            class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover-card h-full flex flex-col justify-between group">
+                            class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover-card h-full flex flex-col justify-between group">
                             <div>
                                 <i
                                     class='bx bx-microchip text-3xl text-primary-500 mb-4 group-hover:scale-110 transition-transform'></i>
@@ -466,10 +520,71 @@
 
             </div>
 
+            <!-- Education Section -->
+            <section id="education" class="reveal py-12 pt-24 -mt-24">
+                <div class="mb-10 text-center sm:text-left">
+                    <h2 class="text-sm font-bold tracking-widest text-primary-600 uppercase mb-2">Academics</h2>
+                    <h3 class="text-3xl font-bold text-slate-900 dark:text-white relative inline-block pb-4 after:content-[''] after:absolute after:bottom-0 sm:after:left-0 after:left-1/2 after:-translate-x-1/2 sm:after:translate-x-0 after:w-16 sm:after:w-12 after:h-1.5 after:bg-primary-600 after:rounded-full"><span class="font-mono text-primary-500/60 mr-2 text-2xl font-medium tracking-tight">05.</span>Education</h3>
+                </div>
+
+                <div class="space-y-6 max-w-4xl mx-auto sm:mx-0">
+                    <div class="relative bg-slate-50 dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 hover-card group overflow-hidden">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-600 h-full scale-y-0 group-hover:scale-y-100 transition-transform origin-top z-10"></div>
+                        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary-600 transition-colors">Lovely Professional University</h4>
+                                <p class="text-slate-800 dark:text-slate-200 font-medium mb-1">Bachelor of Technology - Computer Science and Engineering</p>
+                                <div class="flex items-center gap-3 mt-3">
+                                    <span class="inline-flex items-center gap-1.5 rounded-md bg-green-50 px-2 py-1 text-xs font-semibold text-green-700 ring-1 ring-inset ring-green-600/20 dark:bg-green-500/10 dark:text-green-400 dark:ring-green-500/20">CGPA: 8.2</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col md:items-end text-sm text-slate-500 dark:text-slate-400 md:text-right gap-1 pt-1 md:pt-0">
+                                <span class="flex items-center gap-1"><i class='bx bx-calendar'></i> Aug' 23 &ndash; Present</span>
+                                <span class="flex items-center gap-1 mt-1 md:mt-0"><i class='bx bx-map'></i> Phagwara, Punjab</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative bg-slate-50 dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 hover-card group overflow-hidden">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-600 h-full scale-y-0 group-hover:scale-y-100 transition-transform origin-top z-10"></div>
+                        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary-600 transition-colors">City Montessori School</h4>
+                                <p class="text-slate-800 dark:text-slate-200 font-medium mb-1">Intermediate (Class XII)</p>
+                                <div class="flex items-center gap-3 mt-3">
+                                    <span class="inline-flex items-center gap-1.5 rounded-md bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-700 ring-1 ring-inset ring-blue-700/10 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20">Percentage: 96%</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col md:items-end text-sm text-slate-500 dark:text-slate-400 md:text-right gap-1 pt-1 md:pt-0">
+                                <span class="flex items-center gap-1"><i class='bx bx-calendar'></i> Apr' 21 &ndash; Jun' 22</span>
+                                <span class="flex items-center gap-1 mt-1 md:mt-0"><i class='bx bx-map'></i> Lucknow, Uttar Pradesh</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative bg-slate-50 dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 hover-card group overflow-hidden">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-600 h-full scale-y-0 group-hover:scale-y-100 transition-transform origin-top z-10"></div>
+                        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-1 group-hover:text-primary-600 transition-colors">City Montessori School</h4>
+                                <p class="text-slate-800 dark:text-slate-200 font-medium mb-1">Matriculation (Class X)</p>
+                                <div class="flex items-center gap-3 mt-3">
+                                    <span class="inline-flex items-center gap-1.5 rounded-md bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-700 ring-1 ring-inset ring-blue-700/10 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/20">Percentage: 96%</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col md:items-end text-sm text-slate-500 dark:text-slate-400 md:text-right gap-1 pt-1 md:pt-0">
+                                <span class="flex items-center gap-1"><i class='bx bx-calendar'></i> Apr' 19 &ndash; Jul' 20</span>
+                                <span class="flex items-center gap-1 mt-1 md:mt-0"><i class='bx bx-map'></i> Lucknow, Uttar Pradesh</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Contact Section -->
             <section id="contact" class="py-12 reveal pt-24 -mt-24">
                 <div
-                    class="bg-white dark:bg-slate-800 rounded-3xl p-8 sm:p-12 shadow-sm border border-gray-100 dark:border-slate-700 relative overflow-hidden">
+                    class="bg-slate-50 dark:bg-slate-800 rounded-3xl p-8 sm:p-12 shadow-sm border border-gray-100 dark:border-slate-700 relative overflow-hidden">
                     <!-- Deco shape -->
                     <div
                         class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-primary-50 opacity-50 pointer-events-none">
@@ -479,7 +594,7 @@
                         <div>
                             <h2 class="text-sm font-bold tracking-widest text-primary-600 uppercase mb-2">Let's Connect
                             </h2>
-                            <h3 class="text-3xl font-bold text-slate-900 dark:text-white mb-6">Get in Touch</h3>
+                            <h3 class="text-3xl font-bold text-slate-900 dark:text-white mb-8 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-12 after:h-1.5 after:bg-primary-600 after:rounded-full"><span class="font-mono text-primary-500/60 mr-2 text-2xl font-medium tracking-tight">06.</span>Get in Touch</h3>
                             <p class="text-slate-600 dark:text-slate-300 mb-8 max-w-md">
                                 I'm currently looking for new opportunities. Whether you have a question or just want to
                                 say hi, I'll try my best to get back to you!
@@ -509,7 +624,7 @@
                                         class="w-12 h-12 rounded-full bg-slate-800 text-white flex items-center justify-center hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
                                         <i class='bx bxl-linkedin text-xl'></i>
                                     </a>
-                                    <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+                                    <a href="https://github.com/tarushi284" target="_blank" rel="noopener noreferrer"
                                         class="w-12 h-12 rounded-full bg-slate-800 text-white flex items-center justify-center hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
                                         <i class='bx bxl-github text-xl'></i>
                                     </a>
@@ -524,25 +639,25 @@
                                     <label for="name"
                                         class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1">Name</label>
                                     <input type="text" id="name" required
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 bg-white dark:bg-slate-800 shadow-sm outline-none transition-all"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 bg-slate-50 dark:bg-slate-800 shadow-sm outline-none transition-all"
                                         placeholder="John Doe">
                                 </div>
                                 <div>
                                     <label for="email"
                                         class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1">Email</label>
                                     <input type="email" id="email" required
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 bg-white dark:bg-slate-800 shadow-sm outline-none transition-all"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 bg-slate-50 dark:bg-slate-800 shadow-sm outline-none transition-all"
                                         placeholder="john@example.com">
                                 </div>
                                 <div>
                                     <label for="message"
                                         class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1">Message</label>
                                     <textarea id="message" rows="4" required
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 bg-white dark:bg-slate-800 shadow-sm outline-none transition-all resize-none"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 bg-slate-50 dark:bg-slate-800 shadow-sm outline-none transition-all resize-none"
                                         placeholder="How can I help you?"></textarea>
                                 </div>
                                 <button type="submit" id="form-submit-btn"
-                                    class="w-full py-3 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-medium shadow-md transition-all duration-300 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                                    class="w-full py-3 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 text-white dark:text-slate-900 font-medium shadow-md transition-all duration-300 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
                                     Send Message
                                 </button>
                             </form>
@@ -551,9 +666,18 @@
                 </div>
             </section>
 
-        </div>
+        </div>    </main>
 
-    </main>
+    <!-- Toast Popup Notification -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 sm:bottom-10 sm:right-10 transform translate-y-32 opacity-0 bg-white dark:bg-slate-800 border-l-4 border-green-500 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] rounded-xl p-5 flex items-center gap-4 transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) z-50 pointer-events-none">
+        <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-500/20 flex items-center justify-center flex-shrink-0">
+            <i class='bx bx-check text-2xl text-green-600 dark:text-green-400'></i>
+        </div>
+        <div>
+            <h4 class="text-slate-900 dark:text-white font-bold text-base mb-0.5">Message Sent!</h4>
+            <p class="text-slate-600 dark:text-slate-300 text-sm">I'll get back to you soon.</p>
+        </div>
+    </div>
 
 
 
